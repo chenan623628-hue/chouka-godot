@@ -14,6 +14,7 @@ config/name="魔兽风云"
 config/description="AutoChess + Roguelite 魔兽争霸风格自走棋游戏"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
+run/main_scene="res://main.tscn"
 
 [autoload]
 
