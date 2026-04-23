@@ -27,33 +27,60 @@ func _setup_initial_state() -> void:
 func _load_and_verify_resources() -> void:
 	print("[Main] Loading and verifying resources...")
 	
-	ResourceManager.resources_loaded.connect(_on_resources_loaded)
-	ResourceManager.resource_load_error.connect(_on_resource_load_error)
+	ResourceManager.resources_loaded.connect(_on_resources_fully_loaded)
+	ResourceManager.resources_partially_loaded.connect(_on_resources_partially_loaded)
+	ResourceManager.resources_failed.connect(_on_resources_failed)
 	
-	ResourceManager.load_all_resources()
+	var result = ResourceManager.load_all_resources()
+	print("[Main] Load result: ", _load_result_to_string(result))
 
-func _on_resources_loaded() -> void:
-	print("[Main] Resources loaded, starting verification...")
+func _on_resources_fully_loaded() -> void:
+	print("[Main] All resources loaded successfully!")
+	_run_verification()
+
+func _on_resources_partially_loaded(failed_count: int, errors: Array[String]) -> void:
+	push_warning("[Main] WARNING: Partially loaded resources. Failed count: ", failed_count)
+	print("[Main] Errors: ", errors)
+	_run_verification()
+
+func _on_resources_failed(errors: Array[String]) -> void:
+	push_error("[Main] CRITICAL: Failed to load any resources!")
+	print("[Main] Errors: ", errors)
+
+func _run_verification() -> void:
+	print("[Main] Starting verification...")
 	
-	var unit_count = ResourceManager.get_all_unit_ids().size()
-	var skill_count = ResourceManager.get_all_skill_ids().size()
+	var load_status = ResourceManager.get_load_status()
+	var unit_count = load_status["units_loaded"]
+	var skill_count = load_status["skills_loaded"]
 	
 	print("========================================")
 	print("Resource Verification Report")
 	print("========================================")
-	print("Total Units: ", unit_count)
-	print("Total Skills: ", skill_count)
+	print("Load Status: ", load_status["result_string"])
+	print("Total Units: ", unit_count, " / ", load_status["units_expected"])
+	print("Total Skills: ", skill_count, " / ", load_status["skills_expected"])
+	print("Errors: ", load_status["error_count"])
 	
-	_verify_unit_examples()
-	_verify_skill_examples()
-	_verify_skill_references()
+	if unit_count > 0:
+		_verify_unit_examples()
+	
+	if skill_count > 0:
+		_verify_skill_examples()
+	
+	if unit_count > 0 and skill_count > 0:
+		_verify_skill_references()
 	
 	print("========================================")
 	print("Verification Complete")
 	print("========================================")
 
-func _on_resource_load_error(error_message: String) -> void:
-	push_error("[Main] Resource load error: " + error_message)
+func _load_result_to_string(result: int) -> String:
+	match result:
+		0: return "SUCCESS"
+		1: return "PARTIAL"
+		2: return "FAILED"
+		_: return "UNKNOWN"
 
 func _verify_unit_examples() -> void:
 	print("\n[Unit Examples]")
