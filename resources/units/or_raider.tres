@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="UnitResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/unit_resource.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"or_raider"
+name = "狼骑兵"
+race = 1
+star = 2
+job = 6
+base_hp = 380
+base_attack = 45
+base_defense = 5
+base_attack_speed = 1.0
+base_move_speed = 1.8
+attack_range = 1
+crit_chance = 0.15
+crit_damage = 1.5
+skill_ids = PackedStringArray(&"skill_ensnare")
+skill_unlock = {"2": "skill_ensnare"}

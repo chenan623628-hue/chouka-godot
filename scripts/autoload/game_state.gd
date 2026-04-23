@@ -28,10 +28,7 @@ var draw_candidates: Array[Dictionary] = []
 var last_draw_result: Array[Dictionary] = []
 var current_event: Dictionary = {}
 
-func _ready() -> void:
-	reset()
-
-func reset() -> void:
+func reset(emit_signal: bool = true) -> void:
 	current_phase = SignalBus.GamePhase.MENU
 	current_level = 1
 	battle_speed = 1.0
@@ -59,7 +56,8 @@ func reset() -> void:
 	last_draw_result = []
 	current_event = {}
 	
-	SignalBus.game_start.emit()
+	if emit_signal:
+		SignalBus.game_start.emit()
 
 func modify_gold(amount: int) -> void:
 	var old_gold = hero.gold
