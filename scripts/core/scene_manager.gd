@@ -75,7 +75,7 @@ func _validate_initial_state() -> void:
 		
 		var initial_scene_node = scene_nodes.get(current_scene, null)
 		if initial_scene_node and is_instance_valid(initial_scene_node):
-			initial_scene_node.visible = true
+			_show_scene_node(initial_scene_node)
 		else:
 			push_warning("[SceneManager] Initial scene (", _scene_to_string(current_scene), ") is not ready")
 
