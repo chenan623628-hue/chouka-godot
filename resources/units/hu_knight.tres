@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="UnitResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/unit_resource.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"hu_knight"
+name = "骑士"
+race = 0
+star = 3
+job = 1
+base_hp = 800
+base_attack = 70
+base_defense = 15
+base_attack_speed = 0.9
+base_move_speed = 1.8
+attack_range = 1
+crit_chance = 0.15
+crit_damage = 1.8
+skill_ids = PackedStringArray(&"skill_charge", &"skill_holy_strike")
+skill_unlock = {"2": "skill_charge", "3": "skill_holy_strike"}

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="UnitResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/unit_resource.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"or_blademaster"
+name = "剑圣"
+race = 1
+star = 4
+job = 1
+base_hp = 1200
+base_attack = 130
+base_defense = 15
+base_attack_speed = 1.2
+base_move_speed = 2.0
+attack_range = 1
+crit_chance = 0.3
+crit_damage = 2.5
+skill_ids = PackedStringArray(&"skill_critical_strike", &"skill_wind_walk", &"skill_bladestorm")
+skill_unlock = {"1": "skill_critical_strike", "2": "skill_wind_walk", "3": "skill_bladestorm"}
