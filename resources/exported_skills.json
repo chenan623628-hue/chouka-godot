@@ -303,6 +303,117 @@
       }
     },
     {
+      "id": "skill_critical_strike",
+      "name": "致命一击",
+      "type": "passive",
+      "description": "提升暴击概率和暴击伤害",
+      "levelEffects": {
+        "1": { "critChance": 10, "critDamage": 50 },
+        "2": { "critChance": 15, "critDamage": 75 },
+        "3": { "critChance": 20, "critDamage": 100 },
+        "4": { "critChance": 30, "critDamage": 150 }
+      }
+    },
+    {
+      "id": "skill_wind_walk",
+      "name": "疾风步",
+      "type": "trigger",
+      "description": "生命值低于30%时进入隐身状态并提升移速",
+      "levelEffects": {
+        "2": { "value": 40, "duration": 3000 },
+        "3": { "value": 60, "duration": 4000 },
+        "4": { "value": 80, "duration": 5000 }
+      },
+      "trigger": {
+        "event": "onHpBelow",
+        "chance": 1.0
+      }
+    },
+    {
+      "id": "skill_bladestorm",
+      "name": "剑刃风暴",
+      "type": "trigger",
+      "description": "攻击时对周围所有敌人造成伤害",
+      "levelEffects": {
+        "3": { "value": 30 },
+        "4": { "value": 50 }
+      },
+      "trigger": {
+        "event": "onAttack",
+        "chance": 0.25
+      }
+    },
+    {
+      "id": "skill_frost_nova",
+      "name": "霜冻新星",
+      "type": "trigger",
+      "description": "攻击时对目标周围敌人造成伤害并减速",
+      "levelEffects": {
+        "1": { "value": 30, "slow": 20 },
+        "2": { "value": 45, "slow": 30 },
+        "3": { "value": 60, "slow": 40 },
+        "4": { "value": 80, "slow": 50 }
+      },
+      "trigger": {
+        "event": "onAttack",
+        "chance": 0.3
+      }
+    },
+    {
+      "id": "skill_chain_frost",
+      "name": "霜冻之链",
+      "type": "trigger",
+      "description": "攻击时霜冻在敌人之间跳跃",
+      "levelEffects": {
+        "2": { "value": 40, "jump": 2 },
+        "3": { "value": 55, "jump": 3 },
+        "4": { "value": 70, "jump": 4 }
+      },
+      "trigger": {
+        "event": "onAttack",
+        "chance": 0.25
+      }
+    },
+    {
+      "id": "skill_death_coil",
+      "name": "死亡缠绕",
+      "type": "trigger",
+      "description": "发射死亡能量造成高额伤害",
+      "levelEffects": {
+        "3": { "value": 80 },
+        "4": { "value": 120 }
+      },
+      "trigger": {
+        "event": "onAttack",
+        "chance": 0.2
+      }
+    },
+    {
+      "id": "skill_storm_bolt",
+      "name": "风暴之锤",
+      "type": "trigger",
+      "description": "攻击时投掷风暴之锤晕眩目标",
+      "levelEffects": {
+        "2": { "value": 30, "duration": 1500 },
+        "3": { "value": 40, "duration": 2000 },
+        "4": { "value": 50, "duration": 2500 }
+      },
+      "trigger": {
+        "event": "onAttack",
+        "chance": 0.25
+      }
+    },
+    {
+      "id": "skill_transformation",
+      "name": "变形",
+      "type": "passive",
+      "description": "进入战斗时提升所有属性",
+      "levelEffects": {
+        "3": { "value": 20 },
+        "4": { "value": 35 }
+      }
+    },
+    {
       "id": "skill_divine_shield",
       "name": "神圣护盾",
       "type": "trigger",
