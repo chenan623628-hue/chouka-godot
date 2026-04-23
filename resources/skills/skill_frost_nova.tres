@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/skill_resource.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"skill_frost_nova"
+name = "霜冻新星"
+skill_type = 2
+description = "攻击时对目标周围敌人造成伤害并减速"
+level_effects = {"1": {"value": 30, "slow": 20}, "2": {"value": 45, "slow": 30}, "3": {"value": 60, "slow": 40}, "4": {"value": 80, "slow": 50}}
+trigger_event = 0
+trigger_chance = 0.3
