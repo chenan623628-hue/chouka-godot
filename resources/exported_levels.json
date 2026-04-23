@@ -1,0 +1,222 @@
+{
+  "levels": [
+    {
+      "id": 1,
+      "name": "新手村",
+      "isBoss": false,
+      "tier": 0,
+      "enemyCount": 2,
+      "enemyTypes": ["hu_peasant"],
+      "starRange": [1, 1],
+      "hpMultiplier": 0.7,
+      "atkMultiplier": 0.7,
+      "rewards": {
+        "gold": { "min": 17, "max": 23 },
+        "exp": 15,
+        "equipmentChance": 0.18
+      }
+    },
+    {
+      "id": 2,
+      "name": "新手村",
+      "isBoss": false,
+      "tier": 0,
+      "enemyCount": 2,
+      "enemyTypes": ["hu_peasant"],
+      "starRange": [1, 1],
+      "hpMultiplier": 0.7,
+      "atkMultiplier": 0.7,
+      "rewards": {
+        "gold": { "min": 19, "max": 26 },
+        "exp": 20,
+        "equipmentChance": 0.21
+      }
+    },
+    {
+      "id": 3,
+      "name": "新手村",
+      "isBoss": false,
+      "tier": 0,
+      "enemyCount": 3,
+      "enemyTypes": ["hu_peasant"],
+      "starRange": [1, 1],
+      "hpMultiplier": 0.7,
+      "atkMultiplier": 0.7,
+      "rewards": {
+        "gold": { "min": 21, "max": 29 },
+        "exp": 25,
+        "equipmentChance": 0.24
+      }
+    },
+    {
+      "id": 4,
+      "name": "兽人来袭",
+      "isBoss": false,
+      "tier": 1,
+      "enemyCount": 3,
+      "enemyTypes": ["hu_peasant", "hu_footman", "or_peon"],
+      "starRange": [1, 2],
+      "hpMultiplier": 0.85,
+      "atkMultiplier": 0.85,
+      "rewards": {
+        "gold": { "min": 24, "max": 34 },
+        "exp": 30,
+        "equipmentChance": 0.27
+      }
+    },
+    {
+      "id": 5,
+      "name": "巨魔领袖",
+      "isBoss": true,
+      "tier": 1,
+      "enemyCount": 3,
+      "enemyTypes": ["hu_peasant", "hu_footman", "or_peon"],
+      "starRange": [1, 2],
+      "hpMultiplier": 1.5,
+      "atkMultiplier": 1.2,
+      "rewards": {
+        "gold": { "min": 27, "max": 38 },
+        "exp": 35,
+        "equipmentChance": 1.0
+      }
+    },
+    {
+      "id": 6,
+      "name": "兽人来袭",
+      "isBoss": false,
+      "tier": 1,
+      "enemyCount": 4,
+      "enemyTypes": ["hu_footman", "or_peon"],
+      "starRange": [1, 2],
+      "hpMultiplier": 0.85,
+      "atkMultiplier": 0.85,
+      "rewards": {
+        "gold": { "min": 30, "max": 42 },
+        "exp": 40,
+        "equipmentChance": 0.33
+      }
+    },
+    {
+      "id": 7,
+      "name": "暗夜危机",
+      "isBoss": false,
+      "tier": 2,
+      "enemyCount": 3,
+      "enemyTypes": ["hu_footman", "or_peon", "ud_acolyte"],
+      "starRange": [1, 2],
+      "hpMultiplier": 1.1,
+      "atkMultiplier": 1.1,
+      "rewards": {
+        "gold": { "min": 31, "max": 45 },
+        "exp": 45,
+        "equipmentChance": 0.36
+      }
+    },
+    {
+      "id": 8,
+      "name": "暗夜危机",
+      "isBoss": false,
+      "tier": 2,
+      "enemyCount": 4,
+      "enemyTypes": ["hu_footman", "or_raider", "ud_ghoul"],
+      "starRange": [1, 2],
+      "hpMultiplier": 1.1,
+      "atkMultiplier": 1.1,
+      "rewards": {
+        "gold": { "min": 34, "max": 50 },
+        "exp": 50,
+        "equipmentChance": 0.39
+      }
+    },
+    {
+      "id": 9,
+      "name": "暗夜危机",
+      "isBoss": false,
+      "tier": 2,
+      "enemyCount": 5,
+      "enemyTypes": ["hu_footman", "or_raider", "ud_ghoul", "ne_archer"],
+      "starRange": [1, 2],
+      "hpMultiplier": 1.1,
+      "atkMultiplier": 1.1,
+      "rewards": {
+        "gold": { "min": 37, "max": 55 },
+        "exp": 55,
+        "equipmentChance": 0.42
+      }
+    },
+    {
+      "id": 10,
+      "name": "食人魔王",
+      "isBoss": true,
+      "tier": 2,
+      "enemyCount": 3,
+      "enemyTypes": ["or_tauren", "ud_meatwagon"],
+      "starRange": [2, 3],
+      "hpMultiplier": 1.8,
+      "atkMultiplier": 1.4,
+      "rewards": {
+        "gold": { "min": 40, "max": 60 },
+        "exp": 60,
+        "equipmentChance": 1.0
+      }
+    }
+  ],
+  "tiers": [
+    {
+      "name": "新手村",
+      "levelRange": [1, 3],
+      "enemyTypes": ["hu_peasant"],
+      "starRange": [1, 1],
+      "enemyCountRange": [2, 3],
+      "hpMultiplier": 0.7,
+      "atkMultiplier": 0.7
+    },
+    {
+      "name": "兽人来袭",
+      "levelRange": [4, 6],
+      "enemyTypes": ["hu_peasant", "hu_footman", "or_peon"],
+      "starRange": [1, 2],
+      "enemyCountRange": [3, 4],
+      "hpMultiplier": 0.85,
+      "atkMultiplier": 0.85
+    },
+    {
+      "name": "暗夜危机",
+      "levelRange": [7, 9],
+      "enemyTypes": ["hu_footman", "or_raider", "ud_ghoul", "ne_archer"],
+      "starRange": [1, 2],
+      "enemyCountRange": [3, 5],
+      "hpMultiplier": 1.1,
+      "atkMultiplier": 1.1
+    },
+    {
+      "name": "亡灵天灾",
+      "levelRange": [11, 14],
+      "enemyTypes": ["hu_gryphon", "or_raider", "ud_ghoul", "ne_druid"],
+      "starRange": [2, 2],
+      "enemyCountRange": [4, 5],
+      "hpMultiplier": 1.3,
+      "atkMultiplier": 1.3
+    },
+    {
+      "name": "部落入侵",
+      "levelRange": [16, 19],
+      "enemyTypes": ["hu_knight", "or_tauren", "ud_meatwagon", "ne_bear"],
+      "starRange": [2, 3],
+      "enemyCountRange": [4, 6],
+      "hpMultiplier": 1.5,
+      "atkMultiplier": 1.5
+    },
+    {
+      "name": "终极试炼",
+      "levelRange": [21, 999],
+      "enemyTypes": ["hu_paladin", "or_blademaster", "ud_lich", "ne_storm_crow"],
+      "starRange": [3, 3],
+      "enemyCountRange": [5, 8],
+      "hpMultiplier": 1.8,
+      "atkMultiplier": 1.8
+    }
+  ],
+  "bossLevels": [5, 10, 15, 20, 25, 30],
+  "bossNames": ["巨魔领袖", "食人魔王", "红龙", "巫妖王", "深渊领主", "基尔加丹"]
+}

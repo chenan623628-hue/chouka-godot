@@ -1,0 +1,459 @@
+{
+  "units": {
+    "human": [
+      {
+        "id": "hu_peasant",
+        "name": "农民",
+        "race": "human",
+        "star": 1,
+        "job": "farmer",
+        "baseStats": {
+          "hp": 200,
+          "maxHp": 200,
+          "attack": 12,
+          "defense": 1,
+          "attackSpeed": 0.5,
+          "moveSpeed": 1.0,
+          "range": 1,
+          "crit": 0.05,
+          "critDamage": 1.5
+        },
+        "skills": [],
+        "skillUnlock": {}
+      },
+      {
+        "id": "hu_footman",
+        "name": "步兵",
+        "race": "human",
+        "star": 2,
+        "job": "warrior",
+        "baseStats": {
+          "hp": 400,
+          "maxHp": 400,
+          "attack": 35,
+          "defense": 8,
+          "attackSpeed": 0.8,
+          "moveSpeed": 1.2,
+          "range": 1,
+          "crit": 0.1,
+          "critDamage": 1.5
+        },
+        "skills": ["skill_shield_bash"],
+        "skillUnlock": {
+          "2": "skill_shield_bash"
+        }
+      },
+      {
+        "id": "hu_gryphon",
+        "name": "狮鹫",
+        "race": "human",
+        "star": 3,
+        "job": "flying",
+        "baseStats": {
+          "hp": 600,
+          "maxHp": 600,
+          "attack": 55,
+          "defense": 10,
+          "attackSpeed": 1.0,
+          "moveSpeed": 2.5,
+          "range": 1,
+          "crit": 0.2,
+          "critDamage": 1.6
+        },
+        "skills": ["skill_cyclone"],
+        "skillUnlock": {
+          "2": "skill_cyclone"
+        }
+      },
+      {
+        "id": "hu_knight",
+        "name": "骑士",
+        "race": "human",
+        "star": 3,
+        "job": "warrior",
+        "baseStats": {
+          "hp": 800,
+          "maxHp": 800,
+          "attack": 70,
+          "defense": 15,
+          "attackSpeed": 0.9,
+          "moveSpeed": 1.8,
+          "range": 1,
+          "crit": 0.15,
+          "critDamage": 1.8
+        },
+        "skills": ["skill_charge", "skill_holy_strike"],
+        "skillUnlock": {
+          "2": "skill_charge",
+          "3": "skill_holy_strike"
+        }
+      },
+      {
+        "id": "hu_paladin",
+        "name": "圣骑士",
+        "race": "human",
+        "star": 4,
+        "job": "tank",
+        "baseStats": {
+          "hp": 1400,
+          "maxHp": 1400,
+          "attack": 90,
+          "defense": 28,
+          "attackSpeed": 0.8,
+          "moveSpeed": 1.3,
+          "range": 1,
+          "crit": 0.15,
+          "critDamage": 2.0
+        },
+        "skills": ["skill_holy_strike", "skill_divine_shield", "skill_resurrection"],
+        "skillUnlock": {
+          "1": "skill_holy_strike",
+          "2": "skill_divine_shield",
+          "3": "skill_resurrection"
+        }
+      }
+    ],
+    "orc": [
+      {
+        "id": "or_peon",
+        "name": "苦工",
+        "race": "orc",
+        "star": 1,
+        "job": "farmer",
+        "baseStats": {
+          "hp": 220,
+          "maxHp": 220,
+          "attack": 14,
+          "defense": 1,
+          "attackSpeed": 0.5,
+          "moveSpeed": 1.0,
+          "range": 1,
+          "crit": 0.05,
+          "critDamage": 1.5
+        },
+        "skills": [],
+        "skillUnlock": {}
+      },
+      {
+        "id": "or_raider",
+        "name": "狼骑兵",
+        "race": "orc",
+        "star": 2,
+        "job": "hunter",
+        "baseStats": {
+          "hp": 380,
+          "maxHp": 380,
+          "attack": 45,
+          "defense": 5,
+          "attackSpeed": 1.0,
+          "moveSpeed": 1.8,
+          "range": 1,
+          "crit": 0.15,
+          "critDamage": 1.5
+        },
+        "skills": ["skill_ensnare"],
+        "skillUnlock": {
+          "2": "skill_ensnare"
+        }
+      },
+      {
+        "id": "or_tauren",
+        "name": "牛头人",
+        "race": "orc",
+        "star": 3,
+        "job": "tank",
+        "baseStats": {
+          "hp": 900,
+          "maxHp": 900,
+          "attack": 50,
+          "defense": 20,
+          "attackSpeed": 0.6,
+          "moveSpeed": 1.0,
+          "range": 1,
+          "crit": 0.1,
+          "critDamage": 1.5
+        },
+        "skills": ["skill_warstomp", "skill_endurance"],
+        "skillUnlock": {
+          "2": "skill_warstomp",
+          "3": "skill_endurance"
+        }
+      },
+      {
+        "id": "or_kodo",
+        "name": "科多兽",
+        "race": "orc",
+        "star": 3,
+        "job": "support",
+        "baseStats": {
+          "hp": 700,
+          "maxHp": 700,
+          "attack": 40,
+          "defense": 12,
+          "attackSpeed": 0.7,
+          "moveSpeed": 1.2,
+          "range": 2,
+          "crit": 0.1,
+          "critDamage": 1.5
+        },
+        "skills": ["skill_devour", "skill_tribute"],
+        "skillUnlock": {
+          "2": "skill_devour",
+          "3": "skill_tribute"
+        }
+      },
+      {
+        "id": "or_blademaster",
+        "name": "剑圣",
+        "race": "orc",
+        "star": 4,
+        "job": "warrior",
+        "baseStats": {
+          "hp": 1200,
+          "maxHp": 1200,
+          "attack": 130,
+          "defense": 15,
+          "attackSpeed": 1.2,
+          "moveSpeed": 2.0,
+          "range": 1,
+          "crit": 0.3,
+          "critDamage": 2.5
+        },
+        "skills": ["skill_critical_strike", "skill_wind_walk", "skill_bladestorm"],
+        "skillUnlock": {
+          "1": "skill_critical_strike",
+          "2": "skill_wind_walk",
+          "3": "skill_bladestorm"
+        }
+      }
+    ],
+    "undead": [
+      {
+        "id": "ud_acolyte",
+        "name": "侍僧",
+        "race": "undead",
+        "star": 1,
+        "job": "farmer",
+        "baseStats": {
+          "hp": 180,
+          "maxHp": 180,
+          "attack": 15,
+          "defense": 0,
+          "attackSpeed": 0.6,
+          "moveSpeed": 1.0,
+          "range": 1,
+          "crit": 0.05,
+          "critDamage": 1.5
+        },
+        "skills": [],
+        "skillUnlock": {}
+      },
+      {
+        "id": "ud_ghoul",
+        "name": "食尸鬼",
+        "race": "undead",
+        "star": 2,
+        "job": "warrior",
+        "baseStats": {
+          "hp": 420,
+          "maxHp": 420,
+          "attack": 40,
+          "defense": 4,
+          "attackSpeed": 1.1,
+          "moveSpeed": 1.5,
+          "range": 1,
+          "crit": 0.15,
+          "critDamage": 1.6
+        },
+        "skills": ["skill_frenzy"],
+        "skillUnlock": {
+          "2": "skill_frenzy"
+        }
+      },
+      {
+        "id": "ud_meatwagon",
+        "name": "绞肉车",
+        "race": "undead",
+        "star": 3,
+        "job": "ranged",
+        "baseStats": {
+          "hp": 500,
+          "maxHp": 500,
+          "attack": 60,
+          "defense": 8,
+          "attackSpeed": 0.8,
+          "moveSpeed": 0.8,
+          "range": 3,
+          "crit": 0.1,
+          "critDamage": 1.5
+        },
+        "skills": ["skill_rot", "skill_unholy_explosion"],
+        "skillUnlock": {
+          "2": "skill_rot",
+          "3": "skill_unholy_explosion"
+        }
+      },
+      {
+        "id": "ud_frost_drake",
+        "name": "冰霜巨龙",
+        "race": "undead",
+        "star": 3,
+        "job": "flying",
+        "baseStats": {
+          "hp": 750,
+          "maxHp": 750,
+          "attack": 65,
+          "defense": 12,
+          "attackSpeed": 0.9,
+          "moveSpeed": 2.2,
+          "range": 2,
+          "crit": 0.2,
+          "critDamage": 1.7
+        },
+        "skills": ["skill_frost_breath", "skill_frost_armor"],
+        "skillUnlock": {
+          "2": "skill_frost_breath",
+          "3": "skill_frost_armor"
+        }
+      },
+      {
+        "id": "ud_lich",
+        "name": "巫妖",
+        "race": "undead",
+        "star": 4,
+        "job": "ranged",
+        "baseStats": {
+          "hp": 900,
+          "maxHp": 900,
+          "attack": 100,
+          "defense": 12,
+          "attackSpeed": 0.8,
+          "moveSpeed": 0.9,
+          "range": 3,
+          "crit": 0.2,
+          "critDamage": 2.0
+        },
+        "skills": ["skill_frost_nova", "skill_chain_frost", "skill_death_coil"],
+        "skillUnlock": {
+          "1": "skill_frost_nova",
+          "2": "skill_chain_frost",
+          "3": "skill_death_coil"
+        }
+      }
+    ],
+    "nightelf": [
+      {
+        "id": "ne_wisp",
+        "name": "小精灵",
+        "race": "nightelf",
+        "star": 1,
+        "job": "farmer",
+        "baseStats": {
+          "hp": 120,
+          "maxHp": 120,
+          "attack": 12,
+          "defense": 1,
+          "attackSpeed": 0.5,
+          "moveSpeed": 1.2,
+          "range": 1,
+          "crit": 0.05,
+          "critDamage": 1.5
+        },
+        "skills": [],
+        "skillUnlock": {}
+      },
+      {
+        "id": "ne_archer",
+        "name": "弓箭手",
+        "race": "nightelf",
+        "star": 2,
+        "job": "ranged",
+        "baseStats": {
+          "hp": 350,
+          "maxHp": 350,
+          "attack": 55,
+          "defense": 3,
+          "attackSpeed": 1.2,
+          "moveSpeed": 1.3,
+          "range": 3,
+          "crit": 0.15,
+          "critDamage": 1.5
+        },
+        "skills": ["skill_poison_arrow"],
+        "skillUnlock": {
+          "2": "skill_poison_arrow"
+        }
+      },
+      {
+        "id": "ne_druid",
+        "name": "树人",
+        "race": "nightelf",
+        "star": 3,
+        "job": "tank",
+        "baseStats": {
+          "hp": 700,
+          "maxHp": 700,
+          "attack": 40,
+          "defense": 18,
+          "attackSpeed": 0.6,
+          "moveSpeed": 0.8,
+          "range": 1,
+          "crit": 0.1,
+          "critDamage": 1.5
+        },
+        "skills": ["skill_entangle", "skill_roots"],
+        "skillUnlock": {
+          "2": "skill_entangle",
+          "3": "skill_roots"
+        }
+      },
+      {
+        "id": "ne_bear",
+        "name": "熊德",
+        "race": "nightelf",
+        "star": 3,
+        "job": "warrior",
+        "baseStats": {
+          "hp": 850,
+          "maxHp": 850,
+          "attack": 70,
+          "defense": 14,
+          "attackSpeed": 0.8,
+          "moveSpeed": 1.2,
+          "range": 1,
+          "crit": 0.12,
+          "critDamage": 1.6
+        },
+        "skills": ["skill_bash", "skill_frenzied"],
+        "skillUnlock": {
+          "2": "skill_bash",
+          "3": "skill_frenzied"
+        }
+      },
+      {
+        "id": "ne_storm_crow",
+        "name": "猛禽德鲁伊",
+        "race": "nightelf",
+        "star": 4,
+        "job": "flying",
+        "baseStats": {
+          "hp": 1100,
+          "maxHp": 1100,
+          "attack": 110,
+          "defense": 18,
+          "attackSpeed": 1.0,
+          "moveSpeed": 2.5,
+          "range": 2,
+          "crit": 0.25,
+          "critDamage": 2.2
+        },
+        "skills": ["skill_frenzied", "skill_storm_bolt", "skill_transformation"],
+        "skillUnlock": {
+          "1": "skill_frenzied",
+          "2": "skill_storm_bolt",
+          "3": "skill_transformation"
+        }
+      }
+    ]
+  }
+}
