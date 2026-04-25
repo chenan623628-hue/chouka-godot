@@ -1,16 +1,9 @@
-class_name ResourceManager
 extends Node
-
-enum LoadResult {
-	SUCCESS = 0,
-	PARTIAL = 1,
-	FAILED = 2
-}
 
 var units: Dictionary = {}
 var skills: Dictionary = {}
 var is_initialized: bool = false
-var load_result: int = LoadResult.FAILED
+var load_result: int = 2
 var load_errors: Array[String] = []
 
 var _expected_unit_count: int = 0
@@ -48,7 +41,7 @@ func load_all_resources() -> int:
 	
 	return load_result
 
-func _load_units() -> LoadResult:
+func _load_units() -> int:
 	var unit_paths = [
 		"res://resources/units/hu_peasant.tres",
 		"res://resources/units/hu_footman.tres",
@@ -89,13 +82,13 @@ func _load_units() -> LoadResult:
 			failed_count += 1
 	
 	if failed_count == 0:
-		return LoadResult.SUCCESS
+		return 0
 	elif failed_count < _expected_unit_count:
-		return LoadResult.PARTIAL
+		return 1
 	else:
-		return LoadResult.FAILED
+		return 2
 
-func _load_skills() -> LoadResult:
+func _load_skills() -> int:
 	var skill_paths = [
 		"res://resources/skills/skill_shield_bash.tres",
 		"res://resources/skills/skill_cyclone.tres",
@@ -149,30 +142,30 @@ func _load_skills() -> LoadResult:
 			failed_count += 1
 	
 	if failed_count == 0:
-		return LoadResult.SUCCESS
+		return 0
 	elif failed_count < _expected_skill_count:
-		return LoadResult.PARTIAL
+		return 1
 	else:
-		return LoadResult.FAILED
+		return 2
 
 func _calculate_final_result(unit_result: int, skill_result: int) -> void:
-	if unit_result == LoadResult.SUCCESS and skill_result == LoadResult.SUCCESS:
-		load_result = LoadResult.SUCCESS
+	if unit_result == 0 and skill_result == 0:
+		load_result = 0
 		is_initialized = true
-	elif unit_result == LoadResult.FAILED and skill_result == LoadResult.FAILED:
-		load_result = LoadResult.FAILED
+	elif unit_result == 2 and skill_result == 2:
+		load_result = 2
 		is_initialized = false
 	else:
-		load_result = LoadResult.PARTIAL
+		load_result = 1
 		is_initialized = (_loaded_unit_count > 0) or (_loaded_skill_count > 0)
 
 func _emit_appropriate_signals() -> void:
 	match load_result:
-		LoadResult.SUCCESS:
+		0:
 			resources_loaded.emit()
-		LoadResult.PARTIAL:
+		1:
 			resources_partially_loaded.emit(load_errors.size(), load_errors)
-		LoadResult.FAILED:
+		2:
 			resources_failed.emit(load_errors)
 
 func _print_load_summary() -> void:
@@ -189,9 +182,9 @@ func _print_load_summary() -> void:
 		for error in load_errors:
 			print("  - ", error)
 	
-	if load_result == LoadResult.SUCCESS:
+	if load_result == 0:
 		print("\n[ResourceManager] All resources loaded successfully!")
-	elif load_result == LoadResult.PARTIAL:
+	elif load_result == 1:
 		push_warning("[ResourceManager] WARNING: Partial load - some resources failed to load")
 	else:
 		push_error("[ResourceManager] ERROR: Failed to load any resources!")
@@ -284,7 +277,7 @@ func reset() -> void:
 	units.clear()
 	skills.clear()
 	is_initialized = false
-	load_result = LoadResult.FAILED
+	load_result = 2
 	load_errors.clear()
 	_expected_unit_count = 0
 	_expected_skill_count = 0
@@ -294,7 +287,7 @@ func reset() -> void:
 
 func _load_result_to_string(result: int) -> String:
 	match result:
-		LoadResult.SUCCESS: return "SUCCESS"
-		LoadResult.PARTIAL: return "PARTIAL"
-		LoadResult.FAILED: return "FAILED"
+		0: return "SUCCESS"
+		1: return "PARTIAL"
+		2: return "FAILED"
 		_: return "UNKNOWN(" + str(result) + ")"

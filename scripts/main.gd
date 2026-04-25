@@ -5,7 +5,7 @@ func _ready() -> void:
 	_print_project_info()
 	_setup_initial_state()
 	_load_and_verify_resources()
-	SignalBus.phase_changed.emit(int(SignalBus.GamePhase.LOADING), int(SignalBus.GamePhase.MENU))
+	SignalBus.phase_changed.emit(0, 1)
 	print("[Main] Game initialized successfully")
 
 func _print_project_info() -> void:
@@ -38,12 +38,12 @@ func _on_resources_fully_loaded() -> void:
 	print("[Main] All resources loaded successfully!")
 	_run_verification()
 
-func _on_resources_partially_loaded(failed_count: int, errors: Array[String]) -> void:
+func _on_resources_partially_loaded(failed_count: int, errors: Array) -> void:
 	push_warning("[Main] WARNING: Partially loaded resources. Failed count: ", failed_count)
 	print("[Main] Errors: ", errors)
 	_run_verification()
 
-func _on_resources_failed(errors: Array[String]) -> void:
+func _on_resources_failed(errors: Array) -> void:
 	push_error("[Main] CRITICAL: Failed to load any resources!")
 	print("[Main] Errors: ", errors)
 
@@ -139,37 +139,37 @@ func _verify_skill_references() -> void:
 
 func _race_to_string(race: int) -> String:
 	match race:
-		SignalBus.UnitRace.HUMAN: return "Human"
-		SignalBus.UnitRace.ORC: return "Orc"
-		SignalBus.UnitRace.UNDEAD: return "Undead"
-		SignalBus.UnitRace.NIGHTELF: return "Night Elf"
-		SignalBus.UnitRace.NEUTRAL: return "Neutral"
+		0: return "Human"
+		1: return "Orc"
+		2: return "Undead"
+		3: return "Night Elf"
+		4: return "Neutral"
 		_: return "Unknown"
 
 func _job_to_string(job: int) -> String:
 	match job:
-		SignalBus.UnitJob.FARMER: return "Farmer"
-		SignalBus.UnitJob.WARRIOR: return "Warrior"
-		SignalBus.UnitJob.TANK: return "Tank"
-		SignalBus.UnitJob.RANGED: return "Ranged"
-		SignalBus.UnitJob.CASTER: return "Caster"
-		SignalBus.UnitJob.SUPPORT: return "Support"
-		SignalBus.UnitJob.HUNTER: return "Hunter"
-		SignalBus.UnitJob.FLYING: return "Flying"
+		0: return "Farmer"
+		1: return "Warrior"
+		2: return "Tank"
+		3: return "Ranged"
+		4: return "Caster"
+		5: return "Support"
+		6: return "Hunter"
+		7: return "Flying"
 		_: return "Unknown"
 
 func _skill_type_to_string(skill_type: int) -> String:
 	match skill_type:
-		SignalBus.SkillType.PASSIVE: return "Passive"
-		SignalBus.SkillType.ACTIVE: return "Active"
-		SignalBus.SkillType.TRIGGER: return "Trigger"
+		0: return "Passive"
+		1: return "Active"
+		2: return "Trigger"
 		_: return "Unknown"
 
 func _trigger_event_to_string(event: int) -> String:
 	match event:
-		SignalBus.SkillTriggerEvent.ON_ATTACK: return "On Attack"
-		SignalBus.SkillTriggerEvent.ON_HIT: return "On Hit"
-		SignalBus.SkillTriggerEvent.ON_DEAD: return "On Dead"
-		SignalBus.SkillTriggerEvent.ON_HP_BELOW: return "On HP Below"
-		SignalBus.SkillTriggerEvent.ON_KILL: return "On Kill"
+		0: return "On Attack"
+		1: return "On Hit"
+		2: return "On Dead"
+		3: return "On HP Below"
+		4: return "On Kill"
 		_: return "Unknown"
