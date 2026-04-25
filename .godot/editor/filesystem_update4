@@ -1,0 +1,5 @@
+res://scripts/main.gd
+res://scripts/autoload/game_state.gd
+res://scripts/autoload/resource_manager.gd
+res://scripts/autoload/signal_bus.gd
+res://scripts/skills/skill_registry.gd

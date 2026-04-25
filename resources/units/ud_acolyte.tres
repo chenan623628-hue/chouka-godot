@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="UnitResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/unit_resource.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"ud_acolyte"
+name = "侍僧"
+race = 2
+star = 1
+job = 0
+base_hp = 180
+base_attack = 15
+base_defense = 0
+base_attack_speed = 0.6
+base_move_speed = 1.0
+attack_range = 1
+crit_chance = 0.05
+crit_damage = 1.5
+skill_ids = []
+skill_unlock = {}

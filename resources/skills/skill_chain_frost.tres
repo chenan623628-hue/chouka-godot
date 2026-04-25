@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/skill_resource.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"skill_chain_frost"
+name = "霜冻之链"
+skill_type = 2
+description = "攻击时霜冻在敌人之间跳跃"
+level_effects = {"2": {"value": 40, "jump": 2}, "3": {"value": 55, "jump": 3}, "4": {"value": 70, "jump": 4}}
+trigger_event = 0
+trigger_chance = 0.25

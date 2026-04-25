@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/skill_resource.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"skill_frost_armor"
+name = "冰甲"
+skill_type = 0
+description = "提升防御并减速攻击者"
+level_effects = {"3": {"value": 15}, "4": {"value": 25}}
+trigger_event = 0
+trigger_chance = 1.0
