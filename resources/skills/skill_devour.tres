@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/skill_resource.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"skill_devour"
+name = "吞噬"
+skill_type = 2
+description = "击杀敌人时恢复生命值"
+level_effects = {"2": {"value": 30}, "3": {"value": 50}, "4": {"value": 80}}
+trigger_event = 4
+trigger_chance = 1.0

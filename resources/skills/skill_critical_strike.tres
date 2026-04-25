@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/skill_resource.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"skill_critical_strike"
+name = "致命一击"
+skill_type = 0
+description = "提升暴击概率和暴击伤害"
+level_effects = {"1": {"critChance": 10, "critDamage": 50}, "2": {"critChance": 15, "critDamage": 75}, "3": {"critChance": 20, "critDamage": 100}, "4": {"critChance": 30, "critDamage": 150}}
+trigger_event = 0
+trigger_chance = 1.0

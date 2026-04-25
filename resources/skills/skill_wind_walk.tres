@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/skill_resource.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"skill_wind_walk"
+name = "疾风步"
+skill_type = 2
+description = "生命值低于30%时进入隐身状态并提升移速"
+level_effects = {"2": {"value": 40, "duration": 3000}, "3": {"value": 60, "duration": 4000}, "4": {"value": 80, "duration": 5000}}
+trigger_event = 3
+trigger_chance = 1.0
