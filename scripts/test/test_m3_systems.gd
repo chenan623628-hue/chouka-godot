@@ -163,7 +163,7 @@ func _test_game_state_basic() -> void:
 		result.passed = false
 		result.errors.append("Gold should be 15 after subtracting 15, got: " + str(GameState.hero.gold))
 	
-	var gold_before := GameState.hero.gold
+	var gold_before: int = GameState.hero.gold
 	GameState.modify_gold(-100)
 	if GameState.hero.gold != gold_before:
 		result.passed = false

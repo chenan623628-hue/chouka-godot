@@ -274,3 +274,22 @@ func set_state(new_state: UnitState) -> void:
 	var old_state: UnitState = current_state
 	current_state = new_state
 	state_changed.emit(old_state, new_state)
+
+func get_base_attack() -> int:
+	return base_attack
+
+func get_current_hp() -> int:
+	return current_hp
+
+func get_max_hp() -> int:
+	return max_hp
+
+func set_current_hp(hp: int) -> void:
+	current_hp = clamp(hp, 0, max_hp)
+	hp_changed.emit(current_hp, max_hp)
+
+func set_dead(value: bool) -> void:
+	is_dead = value
+
+func get_unit_resource() -> UnitResource:
+	return unit_resource

@@ -8,7 +8,7 @@ func _init() -> void:
 	super(&"skill_death_coil")
 
 func execute(context: SkillContext) -> bool:
-	if not context.caster or not context.target:
+	if not context.source or not context.target:
 		return false
 	
 	var skill_resource := ResourceManager.get_skill(skill_id)
@@ -16,27 +16,27 @@ func execute(context: SkillContext) -> bool:
 	var heal: float = heal_value
 	
 	if skill_resource:
-		dmg = skill_resource.get_effect_value(context.level)
-		if dmg <= 0:
-			dmg = damage_value
+		var value := skill_resource.get_effect_value(context.level)
+		if value > 0:
+			dmg = value
 		heal = dmg
 	
-	var target_unit: BattleUnit
-	if context.target is BattleUnit:
-		target_unit = context.target as BattleUnit
-	else:
-		return false
+	var caster_team: int = -1
+	var target_team: int = -1
 	
-	if target_unit.get_team() == context.caster.get_team():
-		if target_unit.has_method("heal"):
-			target_unit.call("heal", int(heal))
-		if target_unit.unit_resource:
-			print("[DeathCoilEffect] Heals ", target_unit.unit_resource.name, " for ", int(heal), " HP")
+	if context.source.has_method("get_team"):
+		caster_team = context.source.call("get_team")
+	if context.target.has_method("get_team"):
+		target_team = context.target.call("get_team")
+	
+	if target_team == caster_team:
+		if context.target.has_method("heal"):
+			context.target.call("heal", int(heal))
+		print("[DeathCoilEffect] Heals for ", int(heal), " HP")
 	else:
-		if target_unit.has_method("take_damage"):
-			target_unit.call("take_damage", int(dmg), context.caster)
-		SignalBus.unit_attacked.emit(context.caster, target_unit, int(dmg))
-		if target_unit.unit_resource:
-			print("[DeathCoilEffect] Damages ", target_unit.unit_resource.name, " for ", int(dmg), " HP")
+		if context.target.has_method("take_damage"):
+			context.target.call("take_damage", int(dmg), context.source)
+		SignalBus.unit_attacked.emit(context.source, context.target, int(dmg))
+		print("[DeathCoilEffect] Damages for ", int(dmg), " HP")
 	
 	return true

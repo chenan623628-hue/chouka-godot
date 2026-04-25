@@ -237,7 +237,7 @@ func _calculate_exp_reward() -> int:
 	return 10 + GameState.current_level * 5
 
 func _check_level_up() -> void:
-	var exp_needed := GameState.hero.level * 100
+	var exp_needed: int = GameState.hero.level * 100
 	if GameState.hero.exp >= exp_needed:
 		GameState.hero.exp -= exp_needed
 		GameState.hero.level += 1

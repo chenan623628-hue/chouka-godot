@@ -47,8 +47,8 @@ func _generate_candidates(count: int) -> Array[UnitResource]:
 	if all_units.is_empty():
 		return candidates
 	
-	var player_level := GameState.hero.level
-	var pool_weights := _get_pool_weights(player_level)
+	var player_level: int = GameState.hero.level
+	var pool_weights: Dictionary = _get_pool_weights(player_level)
 	
 	for i in range(count):
 		var pool_type := _roll_pool_type(pool_weights)

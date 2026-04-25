@@ -9,7 +9,7 @@ func _init() -> void:
 	super(&"skill_wind_walk")
 
 func execute(context: SkillContext) -> bool:
-	if not context.caster:
+	if not context.source:
 		return false
 	
 	var skill_resource := ResourceManager.get_skill(skill_id)
@@ -18,11 +18,11 @@ func execute(context: SkillContext) -> bool:
 	var as_bonus: float = attack_speed_bonus
 	
 	if skill_resource:
-		dur = skill_resource.get_effect_duration(context.level)
-		if dur <= 0:
-			dur = duration
+		var duration_value := skill_resource.get_effect_duration(context.level)
+		if duration_value > 0:
+			dur = duration_value
 		
-		var value = skill_resource.get_effect_value(context.level)
+		var value := skill_resource.get_effect_value(context.level)
 		if value > 0:
 			ms_bonus = value / 100.0
 	
@@ -33,9 +33,10 @@ func execute(context: SkillContext) -> bool:
 		attack_speed = as_bonus,
 		invisible = true
 	})
-	context.caster.add_buff(windwalk_buff)
 	
-	if context.caster.unit_resource:
-		print("[WindWalkEffect] ", context.caster.unit_resource.name, " gains Wind Walk for ", dur, "s with ", int(ms_bonus * 100), "% move speed bonus")
+	if context.source.has_method("add_buff"):
+		context.source.call("add_buff", windwalk_buff)
+	
+	print("[WindWalkEffect] Gains Wind Walk for ", dur, "s with ", int(ms_bonus * 100), "% move speed bonus")
 	
 	return true

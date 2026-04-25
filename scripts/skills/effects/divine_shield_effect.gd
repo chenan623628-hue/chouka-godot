@@ -8,14 +8,19 @@ func _init() -> void:
 	super(&"skill_divine_shield")
 
 func execute(context: SkillContext) -> bool:
-	if not context.caster:
+	if not context.source:
 		return false
 	
-	var target: BattleUnit = context.caster
-	if context.target and context.target is BattleUnit:
-		target = context.target as BattleUnit
+	var target: Node2D = context.source
+	if context.target:
+		target = context.target
 	
-	if target.current_hp <= 0:
+	var target_hp: int = 0
+	var target_max_hp: int = 0
+	
+	if target.has_method("get_current_hp"):
+		target_hp = target.call("get_current_hp")
+	if target_hp <= 0:
 		return false
 	
 	var skill_resource := ResourceManager.get_skill(skill_id)
@@ -23,23 +28,28 @@ func execute(context: SkillContext) -> bool:
 	var max_hp_pct: float = heal_percent
 	
 	if skill_resource:
-		duration = skill_resource.get_effect_duration(context.level)
-		if duration <= 0:
-			duration = shield_duration
+		var dur := skill_resource.get_effect_duration(context.level)
+		if dur > 0:
+			duration = dur
 		
-		var value = skill_resource.get_effect_value(context.level)
+		var value := skill_resource.get_effect_value(context.level)
 		if value > 0:
 			max_hp_pct = value / 100.0
 	
 	var shield_buff := Buff.new(&"divine_shield", "Divine Shield", Buff.BuffType.SHIELD)
 	shield_buff.is_unique = true
 	shield_buff.setup(duration, skill_id, { invincible = true })
-	target.add_buff(shield_buff)
 	
-	var heal_amount := int(target.max_hp * max_hp_pct)
-	target.heal(heal_amount)
+	if target.has_method("add_buff"):
+		target.call("add_buff", shield_buff)
 	
-	if target.unit_resource:
-		print("[DivineShieldEffect] ", target.unit_resource.name, " gains Divine Shield for ", duration, "s and heals ", heal_amount, " HP")
+	if target.has_method("get_max_hp"):
+		target_max_hp = target.call("get_max_hp")
+	
+	var heal_amount := int(target_max_hp * max_hp_pct)
+	if target.has_method("heal"):
+		target.call("heal", heal_amount)
+	
+	print("[DivineShieldEffect] Gains Divine Shield for ", duration, "s and heals ", heal_amount, " HP")
 	
 	return true
