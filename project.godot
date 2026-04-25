@@ -22,6 +22,7 @@ SignalBus="*res://scripts/autoload/signal_bus.gd"
 GameState="*res://scripts/autoload/game_state.gd"
 SkillRegistry="*res://scripts/skills/skill_registry.gd"
 ResourceManager="*res://scripts/autoload/resource_manager.gd"
+GameManager="*res://scripts/core/game_manager.gd"
 
 [display]
 
