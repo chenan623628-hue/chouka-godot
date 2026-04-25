@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="UnitResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/unit_resource.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"ne_druid"
+name = "树人"
+race = 3
+star = 3
+job = 2
+base_hp = 700
+base_attack = 40
+base_defense = 18
+base_attack_speed = 0.6
+base_move_speed = 0.8
+attack_range = 1
+crit_chance = 0.1
+crit_damage = 1.5
+skill_ids = [&"skill_entangle", &"skill_roots"]
+skill_unlock = {"2": "skill_entangle", "3": "skill_roots"}

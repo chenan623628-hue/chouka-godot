@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="UnitResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/unit_resource.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"ud_ghoul"
+name = "食尸鬼"
+race = 2
+star = 2
+job = 1
+base_hp = 420
+base_attack = 40
+base_defense = 4
+base_attack_speed = 1.1
+base_move_speed = 1.5
+attack_range = 1
+crit_chance = 0.15
+crit_damage = 1.6
+skill_ids = [&"skill_frenzy"]
+skill_unlock = {"2": "skill_frenzy"}
