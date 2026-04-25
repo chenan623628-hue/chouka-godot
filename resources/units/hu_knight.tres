@@ -17,5 +17,5 @@ base_move_speed = 1.8
 attack_range = 1
 crit_chance = 0.15
 crit_damage = 1.8
-skill_ids = PackedStringArray(&"skill_charge", &"skill_holy_strike")
+skill_ids = [&"skill_charge", &"skill_holy_strike"]
 skill_unlock = {"2": "skill_charge", "3": "skill_holy_strike"}

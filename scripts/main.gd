@@ -4,9 +4,17 @@ extends Node2D
 func _ready() -> void:
 	_print_project_info()
 	_setup_initial_state()
-	_load_and_verify_resources()
+	
+	var load_result = _load_and_verify_resources()
+	
 	SignalBus.phase_changed.emit(0, 1)
-	print("[Main] Game initialized successfully")
+	
+	if load_result == 0:
+		print("[Main] Game initialized successfully")
+	elif load_result == 1:
+		push_warning("[Main] Game initialized with warnings (partial resource load)")
+	else:
+		push_error("[Main] Game initialized with critical errors (resource load failed)")
 
 func _print_project_info() -> void:
 	print("========================================")
@@ -24,7 +32,7 @@ func _print_project_info() -> void:
 func _setup_initial_state() -> void:
 	GameState.reset()
 
-func _load_and_verify_resources() -> void:
+func _load_and_verify_resources() -> int:
 	print("[Main] Loading and verifying resources...")
 	
 	ResourceManager.resources_loaded.connect(_on_resources_fully_loaded)
@@ -33,6 +41,8 @@ func _load_and_verify_resources() -> void:
 	
 	var result = ResourceManager.load_all_resources()
 	print("[Main] Load result: ", _load_result_to_string(result))
+	
+	return result
 
 func _on_resources_fully_loaded() -> void:
 	print("[Main] All resources loaded successfully!")

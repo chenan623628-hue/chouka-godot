@@ -17,5 +17,5 @@ base_move_speed = 0.8
 attack_range = 3
 crit_chance = 0.1
 crit_damage = 1.5
-skill_ids = PackedStringArray(&"skill_rot", &"skill_unholy_explosion")
+skill_ids = [&"skill_rot", &"skill_unholy_explosion"]
 skill_unlock = {"2": "skill_rot", "3": "skill_unholy_explosion"}

@@ -17,5 +17,5 @@ base_move_speed = 0.8
 attack_range = 1
 crit_chance = 0.1
 crit_damage = 1.5
-skill_ids = PackedStringArray(&"skill_entangle", &"skill_roots")
+skill_ids = [&"skill_entangle", &"skill_roots"]
 skill_unlock = {"2": "skill_entangle", "3": "skill_roots"}

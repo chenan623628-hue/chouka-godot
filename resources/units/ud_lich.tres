@@ -17,5 +17,5 @@ base_move_speed = 0.9
 attack_range = 3
 crit_chance = 0.2
 crit_damage = 2.0
-skill_ids = PackedStringArray(&"skill_frost_nova", &"skill_chain_frost", &"skill_death_coil")
+skill_ids = [&"skill_frost_nova", &"skill_chain_frost", &"skill_death_coil"]
 skill_unlock = {"1": "skill_frost_nova", "2": "skill_chain_frost", "3": "skill_death_coil"}

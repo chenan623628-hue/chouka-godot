@@ -17,5 +17,5 @@ base_move_speed = 1.8
 attack_range = 1
 crit_chance = 0.15
 crit_damage = 1.5
-skill_ids = PackedStringArray(&"skill_ensnare")
+skill_ids = [&"skill_ensnare"]
 skill_unlock = {"2": "skill_ensnare"}

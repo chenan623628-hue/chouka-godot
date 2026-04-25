@@ -85,7 +85,7 @@ base_move_speed = {float(base_stats.get('moveSpeed', 1.0))}
 attack_range = {int(base_stats.get('range', 1))}
 crit_chance = {float(base_stats.get('crit', 0.05))}
 crit_damage = {float(base_stats.get('critDamage', 1.5))}
-skill_ids = PackedStringArray({skill_ids_str})
+skill_ids = [{skill_ids_str}]
 skill_unlock = {skill_unlock_str}
 '''
     return content

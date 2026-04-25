@@ -17,5 +17,5 @@ base_move_speed = 1.2
 attack_range = 1
 crit_chance = 0.05
 crit_damage = 1.5
-skill_ids = PackedStringArray()
+skill_ids = []
 skill_unlock = {}

@@ -17,5 +17,5 @@ base_move_speed = 2.5
 attack_range = 1
 crit_chance = 0.2
 crit_damage = 1.6
-skill_ids = PackedStringArray(&"skill_cyclone")
+skill_ids = [&"skill_cyclone"]
 skill_unlock = {"2": "skill_cyclone"}

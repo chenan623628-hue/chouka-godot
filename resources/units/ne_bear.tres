@@ -17,5 +17,5 @@ base_move_speed = 1.2
 attack_range = 1
 crit_chance = 0.12
 crit_damage = 1.6
-skill_ids = PackedStringArray(&"skill_bash", &"skill_frenzied")
+skill_ids = [&"skill_bash", &"skill_frenzied"]
 skill_unlock = {"2": "skill_bash", "3": "skill_frenzied"}
