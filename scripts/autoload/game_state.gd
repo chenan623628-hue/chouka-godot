@@ -1,7 +1,6 @@
-class_name GameState
 extends Node
 
-var current_phase: int = SignalBus.GamePhase.LOADING
+var current_phase: int = 0
 var current_level: int = 1
 var battle_speed: float = 1.0
 var game_time: float = 0.0
@@ -28,11 +27,8 @@ var draw_candidates: Array[Dictionary] = []
 var last_draw_result: Array[Dictionary] = []
 var current_event: Dictionary = {}
 
-func _ready() -> void:
-	reset()
-
-func reset() -> void:
-	current_phase = SignalBus.GamePhase.MENU
+func reset(send_signal: bool = true) -> void:
+	current_phase = 1
 	current_level = 1
 	battle_speed = 1.0
 	game_time = 0.0
@@ -59,7 +55,8 @@ func reset() -> void:
 	last_draw_result = []
 	current_event = {}
 	
-	SignalBus.game_start.emit()
+	if send_signal:
+		SignalBus.game_start.emit()
 
 func modify_gold(amount: int) -> void:
 	var old_gold = hero.gold
@@ -72,7 +69,7 @@ func modify_hp(amount: int) -> void:
 	SignalBus.hp_changed.emit(hero.current_hp, hero.max_hp, amount)
 	
 	if hero.current_hp <= 0:
-		current_phase = SignalBus.GamePhase.GAME_OVER
+		current_phase = 8
 		SignalBus.game_over.emit(current_level)
 
 func add_to_bench(unit: Dictionary) -> bool:
@@ -124,7 +121,7 @@ func deserialize(data: String) -> void:
 		var parsed = json.get_data()
 		hero = parsed.get("hero", hero)
 		current_level = parsed.get("current_level", 1)
-		current_phase = parsed.get("current_phase", SignalBus.GamePhase.MENU)
+		current_phase = parsed.get("current_phase", 1)
 		relics = parsed.get("relics", [])
 		SignalBus.game_load.emit()
 

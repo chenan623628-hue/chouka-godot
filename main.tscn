@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://main_scene"]
+[gd_scene load_steps=3 format=3 uid="uid://main_scene"]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/core/scene_manager.gd" id="2_scene_manager"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_main")
@@ -17,3 +18,23 @@ grow_vertical = 2
 color = Color(0.0588235, 0.0980392, 0.137255, 1)
 
 [node name="GameContainer" type="Node2D" parent="."]
+
+[node name="SceneManager" type="Node" parent="GameContainer"]
+script = ExtResource("2_scene_manager")
+
+[node name="UIManager" type="Node" parent="GameContainer"]
+
+[node name="AudioManager" type="Node" parent="GameContainer"]
+
+[node name="ParticleManager" type="Node" parent="GameContainer"]
+
+[node name="BattleWorld" type="Node2D" parent="GameContainer"]
+visible = false
+
+[node name="PlayerUnits" type="Node2D" parent="GameContainer/BattleWorld"]
+
+[node name="EnemyUnits" type="Node2D" parent="GameContainer/BattleWorld"]
+
+[node name="Effects" type="Node2D" parent="GameContainer/BattleWorld"]
+
+[node name="MenuWorld" type="Node2D" parent="GameContainer"]
