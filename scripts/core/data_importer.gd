@@ -65,7 +65,9 @@ static func _race_string_to_enum(race: String) -> int:
 		"undead": return SignalBus.UnitRace.UNDEAD
 		"nightelf": return SignalBus.UnitRace.NIGHTELF
 		"neutral": return SignalBus.UnitRace.NEUTRAL
-		_: return SignalBus.UnitRace.HUMAN
+		_:
+			push_warning("[DataImporter] Unknown race: '" + race + "', falling back to HUMAN")
+			return SignalBus.UnitRace.HUMAN
 
 static func _job_string_to_enum(job: String) -> int:
 	match job.to_lower():
@@ -77,4 +79,6 @@ static func _job_string_to_enum(job: String) -> int:
 		"support": return SignalBus.UnitJob.SUPPORT
 		"hunter": return SignalBus.UnitJob.HUNTER
 		"flying": return SignalBus.UnitJob.FLYING
-		_: return SignalBus.UnitJob.WARRIOR
+		_:
+			push_warning("[DataImporter] Unknown job: '" + job + "', falling back to WARRIOR")
+			return SignalBus.UnitJob.WARRIOR
