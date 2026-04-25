@@ -66,15 +66,15 @@ func _generate_candidates(count: int) -> Array[UnitResource]:
 func _get_pool_weights(level: int) -> Dictionary:
 	match level:
 		1, 2:
-			return { DrawPoolType.NORMAL = 100, DrawPoolType.ELITE = 0, DrawPoolType.LEGEND = 0 }
+			return { 0: 100, 1: 0, 2: 0 }
 		3, 4:
-			return { DrawPoolType.NORMAL = 75, DrawPoolType.ELITE = 25, DrawPoolType.LEGEND = 0 }
+			return { 0: 75, 1: 25, 2: 0 }
 		5, 6:
-			return { DrawPoolType.NORMAL = 55, DrawPoolType.ELITE = 40, DrawPoolType.LEGEND = 5 }
+			return { 0: 55, 1: 40, 2: 5 }
 		7, 8:
-			return { DrawPoolType.NORMAL = 40, DrawPoolType.ELITE = 50, DrawPoolType.LEGEND = 10 }
+			return { 0: 40, 1: 50, 2: 10 }
 		_:
-			return { DrawPoolType.NORMAL = 30, DrawPoolType.ELITE = 50, DrawPoolType.LEGEND = 20 }
+			return { 0: 30, 1: 50, 2: 20 }
 
 func _roll_pool_type(weights: Dictionary) -> int:
 	var roll := randf() * 100

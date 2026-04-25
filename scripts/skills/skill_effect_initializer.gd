@@ -16,6 +16,8 @@ func initialize_all_effects() -> void:
 	_register_stun_effects()
 	_register_dot_effects()
 	_register_buff_effects()
+	_register_aoe_effects()
+	_register_special_effects()
 	
 	_initialized = true
 	SkillRegistry.mark_initialized()
@@ -97,3 +99,30 @@ func _register_buff_effects() -> void:
 	
 	var devour := DevourEffect.new()
 	SkillRegistry.register(devour)
+
+func _register_aoe_effects() -> void:
+	var boss_smash := AoeDamageEffect.new()
+	boss_smash.skill_id = &"skill_boss_smash"
+	SkillRegistry.register(boss_smash)
+	
+	var frost_nova := FrostNovaEffect.new()
+	SkillRegistry.register(frost_nova)
+	
+	var chain_frost := ChainFrostEffect.new()
+	SkillRegistry.register(chain_frost)
+	
+	var bladestorm := BladestormEffect.new()
+	SkillRegistry.register(bladestorm)
+
+func _register_special_effects() -> void:
+	var death_coil := DeathCoilEffect.new()
+	SkillRegistry.register(death_coil)
+	
+	var divine_shield := DivineShieldEffect.new()
+	SkillRegistry.register(divine_shield)
+	
+	var resurrection := ResurrectionEffect.new()
+	SkillRegistry.register(resurrection)
+	
+	var wind_walk := WindWalkEffect.new()
+	SkillRegistry.register(wind_walk)

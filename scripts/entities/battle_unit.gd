@@ -171,8 +171,8 @@ func add_buff(buff: Buff) -> void:
 					buffs[i].refresh_duration()
 				return
 	
-	buff.ticked.connect(_on_buff_ticked.bind(buff))
-	buff.expired.connect(_on_buff_expired.bind(buff))
+	buff.ticked.connect(_on_buff_ticked)
+	buff.expired.connect(_on_buff_expired)
 	
 	buffs.append(buff)
 	print("[BattleUnit] Added buff: ", buff.name, " (", buff.id, ")")

@@ -33,8 +33,8 @@ var last_tick_time: float = 0.0
 var can_dispel: bool = true
 var is_unique: bool = false
 
-signal ticked(damage: int, heal: int)
-signal expired()
+signal ticked(damage: int, heal: int, buff: Buff)
+signal expired(buff: Buff)
 signal stack_added(new_stack: int)
 signal stack_removed(remaining_stack: int)
 
@@ -67,11 +67,11 @@ func update(delta: float) -> Dictionary:
 			var tick_result = _on_tick()
 			result.damage = tick_result.get("damage", 0)
 			result.heal = tick_result.get("heal", 0)
-			ticked.emit(result.damage, result.heal)
+			ticked.emit(result.damage, result.heal, self)
 	
 	if not is_permanent and duration <= 0:
 		result.expired = true
-		expired.emit()
+		expired.emit(self)
 	
 	return result
 

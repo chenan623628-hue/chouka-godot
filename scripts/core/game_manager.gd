@@ -1,4 +1,3 @@
-class_name GameManager
 extends Node
 
 @onready var phase_controller: PhaseController = $PhaseController
@@ -8,6 +7,7 @@ extends Node
 @onready var formation_system: FormationSystem = $FormationSystem
 @onready var tower_system: TowerSystem = $TowerSystem
 @onready var input_handler: InputHandler = $InputHandler
+@onready var skill_effect_initializer: SkillEffectInitializer = null
 @onready var scene_manager: SceneManager = null
 
 var is_initialized: bool = false
@@ -73,6 +73,14 @@ func _initialize_subsystems() -> void:
 		add_child(input_hdl)
 		input_handler = input_hdl
 		print("[GameManager] Created InputHandler")
+	
+	if not skill_effect_initializer:
+		var se_initializer := SkillEffectInitializer.new()
+		se_initializer.name = "SkillEffectInitializer"
+		add_child(se_initializer)
+		skill_effect_initializer = se_initializer
+		se_initializer.initialize_all_effects()
+		print("[GameManager] Created SkillEffectInitializer and registered skills")
 	
 	print("[GameManager] All subsystems initialized")
 
