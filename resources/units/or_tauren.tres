@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="UnitResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/unit_resource.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"or_tauren"
+name = "牛头人"
+race = 1
+star = 3
+job = 2
+base_hp = 900
+base_attack = 50
+base_defense = 20
+base_attack_speed = 0.6
+base_move_speed = 1.0
+attack_range = 1
+crit_chance = 0.1
+crit_damage = 1.5
+skill_ids = [&"skill_warstomp", &"skill_endurance"]
+skill_unlock = {"2": "skill_warstomp", "3": "skill_endurance"}

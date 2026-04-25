@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="UnitResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/unit_resource.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"hu_footman"
+name = "步兵"
+race = 0
+star = 2
+job = 1
+base_hp = 400
+base_attack = 35
+base_defense = 8
+base_attack_speed = 0.8
+base_move_speed = 1.2
+attack_range = 1
+crit_chance = 0.1
+crit_damage = 1.5
+skill_ids = [&"skill_shield_bash"]
+skill_unlock = {"2": "skill_shield_bash"}

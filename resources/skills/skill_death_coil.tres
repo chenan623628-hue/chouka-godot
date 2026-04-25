@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/skill_resource.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"skill_death_coil"
+name = "死亡缠绕"
+skill_type = 2
+description = "发射死亡能量造成高额伤害"
+level_effects = {"3": {"value": 80}, "4": {"value": 120}}
+trigger_event = 0
+trigger_chance = 0.2

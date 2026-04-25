@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/skill_resource.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"skill_poison_arrow"
+name = "毒箭"
+skill_type = 2
+description = "攻击时使目标中毒"
+level_effects = {"2": {"value": 8, "duration": 3000}, "3": {"value": 15, "duration": 3000}, "4": {"value": 25, "duration": 4000}}
+trigger_event = 0
+trigger_chance = 0.35

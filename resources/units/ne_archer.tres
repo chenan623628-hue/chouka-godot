@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="UnitResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/unit_resource.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"ne_archer"
+name = "弓箭手"
+race = 3
+star = 2
+job = 3
+base_hp = 350
+base_attack = 55
+base_defense = 3
+base_attack_speed = 1.2
+base_move_speed = 1.3
+attack_range = 3
+crit_chance = 0.15
+crit_damage = 1.5
+skill_ids = [&"skill_poison_arrow"]
+skill_unlock = {"2": "skill_poison_arrow"}
