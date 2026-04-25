@@ -4,13 +4,13 @@ extends SkillEffect
 func _init() -> void:
 	super(&"skill_slow")
 
-func execute(context: SkillContext) -> void:
+func execute(context: SkillContext) -> bool:
 	if not context.target:
-		return
+		return false
 	
 	var skill_resource := ResourceManager.get_skill(skill_id)
 	if not skill_resource:
-		return
+		return false
 	
 	var slow_percent: float = skill_resource.get_effect_value(context.level)
 	if slow_percent <= 0:
@@ -32,3 +32,4 @@ func execute(context: SkillContext) -> void:
 		context.target.call("add_buff", slow_buff)
 	
 	print("[SlowEffect] Slowed target by ", slow_percent, "% for ", duration, "s")
+	return true

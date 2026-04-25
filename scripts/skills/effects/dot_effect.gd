@@ -4,13 +4,13 @@ extends SkillEffect
 func _init() -> void:
 	super(&"skill_dot")
 
-func execute(context: SkillContext) -> void:
+func execute(context: SkillContext) -> bool:
 	if not context.target:
-		return
+		return false
 	
 	var skill_resource := ResourceManager.get_skill(skill_id)
 	if not skill_resource:
-		return
+		return false
 	
 	var damage_per_tick: float = skill_resource.get_effect_value(context.level)
 	if damage_per_tick <= 0:
@@ -37,3 +37,4 @@ func execute(context: SkillContext) -> void:
 		context.target.call("add_buff", dot_buff)
 	
 	print("[DotEffect] Applied DoT: ", damage_per_tick, " damage/tick for ", duration, "s")
+	return true

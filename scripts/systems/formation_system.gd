@@ -40,12 +40,12 @@ func move_to_board(unit_data: Dictionary, position: Dictionary) -> bool:
 		placement_failed.emit("Board is full")
 		return false
 	
-	var unit_id := unit_data.get("id", "")
+	var unit_id: String = unit_data.get("id", "")
 	if unit_id.is_empty():
 		placement_failed.emit("Invalid unit data")
 		return false
 	
-	var removed := GameState.remove_from_bench(unit_id)
+	var removed: Dictionary = GameState.remove_from_bench(unit_id)
 	if removed.is_empty():
 		removed = GameState.remove_from_board(unit_id)
 	
@@ -53,7 +53,7 @@ func move_to_board(unit_data: Dictionary, position: Dictionary) -> bool:
 		placement_failed.emit("Unit not found")
 		return false
 	
-	var success := GameState.add_to_board(removed, position)
+	var success: bool = GameState.add_to_board(removed, position)
 	
 	if success:
 		unit_moved.emit("bench", "board", removed)
@@ -74,17 +74,17 @@ func move_to_bench(unit_data: Dictionary) -> bool:
 		placement_failed.emit("Bench is full")
 		return false
 	
-	var unit_id := unit_data.get("id", "")
+	var unit_id: String = unit_data.get("id", "")
 	if unit_id.is_empty():
 		placement_failed.emit("Invalid unit data")
 		return false
 	
-	var removed := GameState.remove_from_board(unit_id)
+	var removed: Dictionary = GameState.remove_from_board(unit_id)
 	if removed.is_empty():
 		placement_failed.emit("Unit not found on board")
 		return false
 	
-	var success := GameState.add_to_bench(removed)
+	var success: bool = GameState.add_to_bench(removed)
 	
 	if success:
 		unit_moved.emit("board", "bench", removed)
@@ -101,18 +101,18 @@ func swap_units(unit1_data: Dictionary, unit2_data: Dictionary) -> bool:
 		placement_failed.emit("Invalid units for swap")
 		return false
 	
-	var unit1_id := unit1_data.get("id", "")
-	var unit2_id := unit2_data.get("id", "")
+	var unit1_id: String = unit1_data.get("id", "")
+	var unit2_id: String = unit2_data.get("id", "")
 	
 	if unit1_id.is_empty() or unit2_id.is_empty():
 		placement_failed.emit("Invalid unit IDs")
 		return false
 	
-	var unit1_pos := unit1_data.get("position", {})
-	var unit2_pos := unit2_data.get("position", {})
+	var unit1_pos: Dictionary = unit1_data.get("position", {})
+	var unit2_pos: Dictionary = unit2_data.get("position", {})
 	
-	var removed1 := GameState.remove_from_board(unit1_id)
-	var removed2 := GameState.remove_from_board(unit2_id)
+	var removed1: Dictionary = GameState.remove_from_board(unit1_id)
+	var removed2: Dictionary = GameState.remove_from_board(unit2_id)
 	
 	if removed1.is_empty() or removed2.is_empty():
 		if not removed1.is_empty():

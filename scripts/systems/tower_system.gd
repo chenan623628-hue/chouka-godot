@@ -121,11 +121,11 @@ func on_battle_defeat() -> void:
 	print("[TowerSystem] Defeated at level ", current_level)
 
 func get_enemies_for_battle() -> Array[Dictionary]:
-	var config := get_level_config()
+	var config: Dictionary = get_level_config()
 	var enemies: Array[Dictionary] = []
 	
-	var enemy_types := config.get("enemy_types", ["hu_footman"])
-	var difficulty := config.get("difficulty", 1.0)
+	var enemy_types: Array[String] = config.get("enemy_types", ["hu_footman"])
+	var difficulty: float = config.get("difficulty", 1.0)
 	
 	for enemy_type in enemy_types:
 		var unit_resource := ResourceManager.get_unit(StringName(enemy_type))

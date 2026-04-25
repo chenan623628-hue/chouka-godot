@@ -4,13 +4,13 @@ extends SkillEffect
 func _init() -> void:
 	super(&"skill_holy_strike")
 
-func execute(context: SkillContext) -> void:
+func execute(context: SkillContext) -> bool:
 	if not context.target:
-		return
+		return false
 	
 	var skill_resource := ResourceManager.get_skill(skill_id)
 	if not skill_resource:
-		return
+		return false
 	
 	var bonus_damage: float = skill_resource.get_effect_value(context.level)
 	if bonus_damage <= 0:
@@ -20,3 +20,4 @@ func execute(context: SkillContext) -> void:
 		context.target.call("take_damage", int(bonus_damage), context.source)
 	
 	print("[HolyStrikeEffect] Dealt ", bonus_damage, " holy damage")
+	return true

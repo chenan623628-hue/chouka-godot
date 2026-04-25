@@ -4,13 +4,13 @@ extends SkillEffect
 func _init() -> void:
 	super(&"skill_stun")
 
-func execute(context: SkillContext) -> void:
+func execute(context: SkillContext) -> bool:
 	if not context.target:
-		return
+		return false
 	
 	var skill_resource := ResourceManager.get_skill(skill_id)
 	if not skill_resource:
-		return
+		return false
 	
 	var duration: float = skill_resource.get_effect_duration(context.level)
 	if duration <= 0:
@@ -29,3 +29,4 @@ func execute(context: SkillContext) -> void:
 		context.target.call("add_buff", stun_buff)
 	
 	print("[StunEffect] Stunned target for ", duration, "s")
+	return true

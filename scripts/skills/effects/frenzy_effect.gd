@@ -4,13 +4,13 @@ extends SkillEffect
 func _init() -> void:
 	super(&"skill_frenzy")
 
-func execute(context: SkillContext) -> void:
+func execute(context: SkillContext) -> bool:
 	if not context.source:
-		return
+		return false
 	
 	var skill_resource := ResourceManager.get_skill(skill_id)
 	if not skill_resource:
-		return
+		return false
 	
 	var attack_speed_bonus: float = skill_resource.get_effect_value(context.level)
 	if attack_speed_bonus <= 0:
@@ -27,3 +27,4 @@ func execute(context: SkillContext) -> void:
 		context.source.call("add_buff", frenzy_buff)
 	
 	print("[FrenzyEffect] Applied frenzy: +", attack_speed_bonus, "% attack speed")
+	return true

@@ -6,39 +6,45 @@ var damage_per_second: int = 80
 var duration: float = 3.0
 
 func _init() -> void:
-	skill_id = &"skill_bladestorm"
+	super(&"skill_bladestorm")
 
-func execute(ctx: SkillContext) -> bool:
-	if not ctx.caster or not ctx.all_units:
+func execute(context: SkillContext) -> bool:
+	if not context.caster or not context.all_units:
 		return false
 	
 	var skill_resource := ResourceManager.get_skill(skill_id)
-	var dmg := damage_per_second
-	var dur := duration
-	var r := radius
+	var dmg: float = damage_per_second
+	var r: float = radius
 	
 	if skill_resource:
-		dmg = skill_resource.skill_value
+		dmg = skill_resource.get_effect_value(context.level)
+		if dmg <= 0:
+			dmg = damage_per_second
 	
 	var hit_count := 0
 	
-	for unit in ctx.all_units:
+	for unit in context.all_units:
 		if not is_instance_valid(unit):
 			continue
 		
-		if unit == ctx.caster:
+		if unit == context.caster:
 			continue
 		
-		if unit.get_team() == ctx.caster.get_team():
+		if not (unit is BattleUnit):
 			continue
 		
-		if ctx.caster.position.distance_to(unit.position) > r:
+		var target_unit: BattleUnit = unit as BattleUnit
+		if target_unit.get_team() == context.caster.get_team():
 			continue
 		
-		unit.take_damage(dmg, ctx.caster)
-		SignalBus.unit_attacked.emit(ctx.caster, unit, dmg)
+		if context.caster.position.distance_to(unit.position) > r:
+			continue
+		
+		target_unit.take_damage(int(dmg), context.caster)
+		SignalBus.unit_attacked.emit(context.caster, target_unit, int(dmg))
 		
 		hit_count += 1
-		print("[BladestormEffect] ", ctx.caster.unit_resource.name, " spins and hits ", unit.unit_resource.name, " for ", dmg, " damage")
+		if context.caster.unit_resource and target_unit.unit_resource:
+			print("[BladestormEffect] ", context.caster.unit_resource.name, " spins and hits ", target_unit.unit_resource.name, " for ", int(dmg), " damage")
 	
 	return hit_count > 0

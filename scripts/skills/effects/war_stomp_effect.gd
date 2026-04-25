@@ -4,13 +4,13 @@ extends SkillEffect
 func _init() -> void:
 	super(&"skill_warstomp")
 
-func execute(context: SkillContext) -> void:
+func execute(context: SkillContext) -> bool:
 	if not context.source:
-		return
+		return false
 	
 	var skill_resource := ResourceManager.get_skill(skill_id)
 	if not skill_resource:
-		return
+		return false
 	
 	var duration: float = skill_resource.get_effect_duration(context.level)
 	if duration <= 0:
@@ -26,7 +26,7 @@ func execute(context: SkillContext) -> void:
 		if unit == context.source:
 			continue
 		
-		if unit.has_method("get_team") and unit.has_method("get_team"):
+		if unit.has_method("get_team") and context.source.has_method("get_team"):
 			var source_team = context.source.call("get_team")
 			var target_team = unit.call("get_team")
 			if source_team == target_team:
@@ -48,3 +48,4 @@ func execute(context: SkillContext) -> void:
 			hit_count += 1
 	
 	print("[WarStompEffect] Stunned ", hit_count, " enemies in radius ", radius)
+	return hit_count > 0

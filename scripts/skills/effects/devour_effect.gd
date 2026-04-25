@@ -4,13 +4,13 @@ extends SkillEffect
 func _init() -> void:
 	super(&"skill_devour")
 
-func execute(context: SkillContext) -> void:
+func execute(context: SkillContext) -> bool:
 	if not context.source:
-		return
+		return false
 	
 	var skill_resource := ResourceManager.get_skill(skill_id)
 	if not skill_resource:
-		return
+		return false
 	
 	var heal_amount: float = skill_resource.get_effect_value(context.level)
 	if heal_amount <= 0:
@@ -20,3 +20,4 @@ func execute(context: SkillContext) -> void:
 		context.source.call("heal", int(heal_amount))
 	
 	print("[DevourEffect] Healed source for ", heal_amount, " HP")
+	return true

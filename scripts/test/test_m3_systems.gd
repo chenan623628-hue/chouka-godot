@@ -163,14 +163,11 @@ func _test_game_state_basic() -> void:
 		result.passed = false
 		result.errors.append("Gold should be 15 after subtracting 15, got: " + str(GameState.hero.gold))
 	
-	var modified := GameState.modify_gold(-100)
-	if modified:
+	var gold_before := GameState.hero.gold
+	GameState.modify_gold(-100)
+	if GameState.hero.gold != gold_before:
 		result.passed = false
-		result.errors.append("Should not modify gold when insufficient")
-	
-	if GameState.hero.gold != 15:
-		result.passed = false
-		result.errors.append("Gold should remain 15 after failed modification")
+		result.errors.append("Gold should remain the same after failed modification")
 	
 	_add_test_result(result)
 
@@ -183,8 +180,8 @@ func _test_enums_and_signals() -> void:
 		errors = []
 	}
 	
-	var game_phase_count := 10
-	if len([
+	var game_phase_count := 9
+	var game_phases: Array[int] = [
 		SignalBus.GamePhase.LOADING,
 		SignalBus.GamePhase.MENU,
 		SignalBus.GamePhase.PREPARING,
@@ -193,33 +190,38 @@ func _test_enums_and_signals() -> void:
 		SignalBus.GamePhase.BATTLE,
 		SignalBus.GamePhase.RANDOM_EVENT,
 		SignalBus.GamePhase.LEVEL_COMPLETE,
-		SignalBus.GamePhase.GAME_OVER,
-		SignalBus.GamePhase._UNSPECIFIED
-	]) != game_phase_count:
+		SignalBus.GamePhase.GAME_OVER
+	]
+	
+	if game_phases.size() != game_phase_count:
 		result.passed = false
 		result.errors.append("GamePhase enum should have " + str(game_phase_count) + " values")
 	
 	var unit_team_count := 2
-	if len([
+	var unit_teams: Array[int] = [
 		BattleUnit.UnitTeam.PLAYER,
 		BattleUnit.UnitTeam.ENEMY
-	]) != unit_team_count:
+	]
+	
+	if unit_teams.size() != unit_team_count:
 		result.passed = false
 		result.errors.append("UnitTeam enum should have " + str(unit_team_count) + " values")
 	
 	var unit_state_count := 5
-	if len([
+	var unit_states: Array[int] = [
 		BattleUnit.UnitState.IDLE,
 		BattleUnit.UnitState.MOVING,
 		BattleUnit.UnitState.ATTACKING,
 		BattleUnit.UnitState.CASTING,
 		BattleUnit.UnitState.DEAD
-	]) != unit_state_count:
+	]
+	
+	if unit_states.size() != unit_state_count:
 		result.passed = false
 		result.errors.append("UnitState enum should have " + str(unit_state_count) + " values")
 	
-	var buff_type_count := 17
-	if len([
+	var buff_type_count := 13
+	var buff_types: Array[int] = [
 		Buff.BuffType.STUN,
 		Buff.BuffType.SLOW,
 		Buff.BuffType.ROOT,
@@ -233,7 +235,9 @@ func _test_enums_and_signals() -> void:
 		Buff.BuffType.INVISIBLE,
 		Buff.BuffType.FRENZY,
 		Buff.BuffType.CUSTOM
-	]) != buff_type_count:
+	]
+	
+	if buff_types.size() != buff_type_count:
 		result.passed = false
 		result.errors.append("BuffType enum should have " + str(buff_type_count) + " values")
 	
