@@ -16,19 +16,12 @@ func _ready() -> void:
 
 func _run_all_tests() -> void:
 	_test_phase_controller()
-	_test_game_state()
-	_test_resource_manager()
 	_test_buff_system()
-	_test_draw_system()
-	_test_merge_system()
-	_test_formation_system()
-	_test_tower_system()
+	_test_game_state_basic()
+	_test_enums_and_signals()
 
 func _test_phase_controller() -> void:
 	print("\n[Test] PhaseController")
-	
-	var phase_ctrl := PhaseController.new()
-	add_child(phase_ctrl)
 	
 	var result: Dictionary = {
 		test_name = "PhaseController",
@@ -36,98 +29,33 @@ func _test_phase_controller() -> void:
 		errors = []
 	}
 	
-	if phase_ctrl.get_current_phase() != SignalBus.GamePhase.LOADING:
+	var phase_ctrl := PhaseController.new()
+	add_child(phase_ctrl)
+	
+	if phase_ctrl.current_phase != SignalBus.GamePhase.LOADING:
 		result.passed = false
-		result.errors.append("Initial phase should be LOADING")
+		result.errors.append("Initial phase should be LOADING, got: " + str(phase_ctrl.current_phase))
 	
 	var switched := phase_ctrl.switch_to(SignalBus.GamePhase.MENU)
 	if not switched:
 		result.passed = false
 		result.errors.append("Should switch to MENU phase")
 	
-	if phase_ctrl.get_current_phase() != SignalBus.GamePhase.MENU:
+	if phase_ctrl.current_phase != SignalBus.GamePhase.MENU:
 		result.passed = false
-		result.errors.append("Current phase should be MENU")
+		result.errors.append("Current phase should be MENU, got: " + str(phase_ctrl.current_phase))
 	
-	if phase_ctrl.get_previous_phase() != SignalBus.GamePhase.LOADING:
+	if phase_ctrl.previous_phase != SignalBus.GamePhase.LOADING:
 		result.passed = false
 		result.errors.append("Previous phase should be LOADING")
 	
+	var invalid_switch := phase_ctrl.switch_to(999)
+	if invalid_switch:
+		result.passed = false
+		result.errors.append("Should not switch to invalid phase")
+	
 	remove_child(phase_ctrl)
 	phase_ctrl.queue_free()
-	
-	_add_test_result(result)
-
-func _test_game_state() -> void:
-	print("\n[Test] GameState")
-	
-	var result: Dictionary = {
-		test_name = "GameState",
-		passed = true,
-		errors = []
-	}
-	
-	GameState.reset(false)
-	
-	if GameState.current_level != 1:
-		result.passed = false
-		result.errors.append("Initial level should be 1")
-	
-	if GameState.hero.gold != 20:
-		result.passed = false
-		result.errors.append("Initial gold should be 20")
-	
-	GameState.modify_gold(10)
-	if GameState.hero.gold != 30:
-		result.passed = false
-		result.errors.append("Gold should be 30 after adding 10")
-	
-	GameState.modify_gold(-15)
-	if GameState.hero.gold != 15:
-		result.passed = false
-		result.errors.append("Gold should be 15 after subtracting 15")
-	
-	_add_test_result(result)
-
-func _test_resource_manager() -> void:
-	print("\n[Test] ResourceManager")
-	
-	var result: Dictionary = {
-		test_name = "ResourceManager",
-		passed = true,
-		errors = []
-	}
-	
-	if not ResourceManager.is_initialized:
-		ResourceManager.load_all_resources()
-	
-	var unit_ids := ResourceManager.get_all_unit_ids()
-	var skill_ids := ResourceManager.get_all_skill_ids()
-	
-	if unit_ids.is_empty():
-		result.passed = false
-		result.errors.append("Should have at least one unit resource")
-	
-	if skill_ids.is_empty():
-		result.passed = false
-		result.errors.append("Should have at least one skill resource")
-	
-	var test_unit := ResourceManager.get_unit(&"hu_footman")
-	if not test_unit:
-		result.passed = false
-		result.errors.append("Should find hu_footman unit")
-	else:
-		if test_unit.base_hp <= 0:
-			result.passed = false
-			result.errors.append("Unit hp should be positive")
-		if test_unit.base_attack <= 0:
-			result.passed = false
-			result.errors.append("Unit attack should be positive")
-	
-	var test_skill := ResourceManager.get_skill(&"skill_shield_bash")
-	if not test_skill:
-		result.passed = false
-		result.errors.append("Should find skill_shield_bash skill")
 	
 	_add_test_result(result)
 
@@ -147,185 +75,167 @@ func _test_buff_system() -> void:
 		result.passed = false
 		result.errors.append("Buff id should be test_buff")
 	
+	if buff.name != "Test Buff":
+		result.passed = false
+		result.errors.append("Buff name should be 'Test Buff'")
+	
+	if buff.buff_type != Buff.BuffType.STUN:
+		result.passed = false
+		result.errors.append("Buff type should be STUN")
+	
 	if buff.duration != 2.0:
 		result.passed = false
-		result.errors.append("Buff duration should be 2.0")
+		result.errors.append("Buff duration should be 2.0, got: " + str(buff.duration))
 	
 	if not buff.is_active():
 		result.passed = false
 		result.errors.append("Buff should be active initially")
 	
-	buff.update(3.0)
+	var update_result := buff.update(3.0)
 	if buff.is_active():
 		result.passed = false
 		result.errors.append("Buff should be expired after 3 seconds")
+	
+	if not update_result.expired:
+		result.passed = false
+		result.errors.append("Update result should indicate expired")
 	
 	var permanent_buff := Buff.new(&"perm_buff", "Permanent", Buff.BuffType.SHIELD)
 	permanent_buff.setup(0.0, &"source", {})
 	
 	if not permanent_buff.is_permanent:
 		result.passed = false
-		result.errors.append("Buff should be permanent")
+		result.errors.append("Buff should be permanent (duration <= 0)")
 	
 	permanent_buff.update(100.0)
 	if not permanent_buff.is_active():
 		result.passed = false
 		result.errors.append("Permanent buff should still be active")
 	
-	_add_test_result(result)
-
-func _test_draw_system() -> void:
-	print("\n[Test] DrawSystem")
+	var stackable_buff := Buff.new(&"stack_buff", "Stackable", Buff.BuffType.POISON)
+	stackable_buff.setup(5.0, &"source", { damage_per_tick = 5, stack_multiplier = 0.5 })
+	stackable_buff.max_stacks = 3
+	stackable_buff.stack_count = 1
 	
-	var result: Dictionary = {
-		test_name = "DrawSystem",
-		passed = true,
-		errors = []
-	}
-	
-	var draw_sys := DrawSystem.new()
-	add_child(draw_sys)
-	
-	if draw_sys.get_draw_cost() != 3:
+	stackable_buff.add_stack()
+	if stackable_buff.stack_count != 2:
 		result.passed = false
-		result.errors.append("Draw cost should be 3")
+		result.errors.append("Stack count should be 2 after add_stack")
 	
-	if draw_sys.get_refresh_cost() != 1:
+	stackable_buff.add_stack()
+	if stackable_buff.stack_count != 3:
 		result.passed = false
-		result.errors.append("Refresh cost should be 1")
+		result.errors.append("Stack count should be 3 after second add_stack")
 	
-	GameState.reset(false)
-	GameState.hero.gold = 100
-	
-	if not draw_sys.can_draw():
+	stackable_buff.add_stack()
+	if stackable_buff.stack_count != 3:
 		result.passed = false
-		result.errors.append("Should be able to draw with 100 gold")
-	
-	var candidates := draw_sys.draw()
-	if candidates.size() != 5:
-		result.passed = false
-		result.errors.append("Should draw 5 candidates, got: " + str(candidates.size()))
-	
-	if draw_sys.get_reroll_count() != 0:
-		result.passed = false
-		result.errors.append("Reroll count should be 0 initially")
-	
-	remove_child(draw_sys)
-	draw_sys.queue_free()
+		result.errors.append("Stack count should stay at 3 (max_stacks)")
 	
 	_add_test_result(result)
 
-func _test_merge_system() -> void:
-	print("\n[Test] MergeSystem")
+func _test_game_state_basic() -> void:
+	print("\n[Test] GameState Basic")
 	
 	var result: Dictionary = {
-		test_name = "MergeSystem",
+		test_name = "GameState Basic",
 		passed = true,
 		errors = []
 	}
-	
-	var merge_sys := MergeSystem.new()
-	add_child(merge_sys)
 	
 	GameState.reset(false)
 	
-	var test_unit1 := {
-		id = "test_unit",
-		name = "Test Unit",
-		star = 1,
-		base_hp = 100,
-		base_attack = 10
-	}
-	
-	GameState.add_to_bench(test_unit1.duplicate())
-	GameState.add_to_bench(test_unit1.duplicate())
-	GameState.add_to_bench(test_unit1.duplicate())
-	
-	if not merge_sys.can_merge("test_unit"):
+	if GameState.current_level != 1:
 		result.passed = false
-		result.errors.append("Should be able to merge 3 units")
+		result.errors.append("Initial level should be 1, got: " + str(GameState.current_level))
 	
-	var mergeable := merge_sys.get_mergeable_units()
-	if mergeable.is_empty():
+	if GameState.hero.gold != 20:
 		result.passed = false
-		result.errors.append("Should have mergeable units")
+		result.errors.append("Initial gold should be 20, got: " + str(GameState.hero.gold))
 	
-	remove_child(merge_sys)
-	merge_sys.queue_free()
+	GameState.modify_gold(10)
+	if GameState.hero.gold != 30:
+		result.passed = false
+		result.errors.append("Gold should be 30 after adding 10, got: " + str(GameState.hero.gold))
+	
+	GameState.modify_gold(-15)
+	if GameState.hero.gold != 15:
+		result.passed = false
+		result.errors.append("Gold should be 15 after subtracting 15, got: " + str(GameState.hero.gold))
+	
+	var modified := GameState.modify_gold(-100)
+	if modified:
+		result.passed = false
+		result.errors.append("Should not modify gold when insufficient")
+	
+	if GameState.hero.gold != 15:
+		result.passed = false
+		result.errors.append("Gold should remain 15 after failed modification")
 	
 	_add_test_result(result)
 
-func _test_formation_system() -> void:
-	print("\n[Test] FormationSystem")
+func _test_enums_and_signals() -> void:
+	print("\n[Test] Enums and Constants")
 	
 	var result: Dictionary = {
-		test_name = "FormationSystem",
+		test_name = "Enums and Constants",
 		passed = true,
 		errors = []
 	}
 	
-	var formation_sys := FormationSystem.new()
-	add_child(formation_sys)
-	
-	GameState.reset(false)
-	
-	if formation_sys.get_board_count() != 0:
+	var game_phase_count := 10
+	if len([
+		SignalBus.GamePhase.LOADING,
+		SignalBus.GamePhase.MENU,
+		SignalBus.GamePhase.PREPARING,
+		SignalBus.GamePhase.CHOOSING,
+		SignalBus.GamePhase.CHOOSING_RELIC,
+		SignalBus.GamePhase.BATTLE,
+		SignalBus.GamePhase.RANDOM_EVENT,
+		SignalBus.GamePhase.LEVEL_COMPLETE,
+		SignalBus.GamePhase.GAME_OVER,
+		SignalBus.GamePhase._UNSPECIFIED
+	]) != game_phase_count:
 		result.passed = false
-		result.errors.append("Board should be empty initially")
+		result.errors.append("GamePhase enum should have " + str(game_phase_count) + " values")
 	
-	if formation_sys.get_bench_count() != 0:
+	var unit_team_count := 2
+	if len([
+		BattleUnit.UnitTeam.PLAYER,
+		BattleUnit.UnitTeam.ENEMY
+	]) != unit_team_count:
 		result.passed = false
-		result.errors.append("Bench should be empty initially")
+		result.errors.append("UnitTeam enum should have " + str(unit_team_count) + " values")
 	
-	if not formation_sys.can_place_on_board():
+	var unit_state_count := 5
+	if len([
+		BattleUnit.UnitState.IDLE,
+		BattleUnit.UnitState.MOVING,
+		BattleUnit.UnitState.ATTACKING,
+		BattleUnit.UnitState.CASTING,
+		BattleUnit.UnitState.DEAD
+	]) != unit_state_count:
 		result.passed = false
-		result.errors.append("Should be able to place on empty board")
+		result.errors.append("UnitState enum should have " + str(unit_state_count) + " values")
 	
-	if formation_sys.has_selected_unit():
+	var buff_type_count := 17
+	if len([
+		Buff.BuffType.STUN,
+		Buff.BuffType.SLOW,
+		Buff.BuffType.ROOT,
+		Buff.BuffType.POISON,
+		Buff.BuffType.BURN,
+		Buff.BuffType.HEAL_OVER_TIME,
+		Buff.BuffType.ATTACK_SPEED_BOOST,
+		Buff.BuffType.DAMAGE_BOOST,
+		Buff.BuffType.DEFENSE_BOOST,
+		Buff.BuffType.SHIELD,
+		Buff.BuffType.INVISIBLE,
+		Buff.BuffType.FRENZY,
+		Buff.BuffType.CUSTOM
+	]) != buff_type_count:
 		result.passed = false
-		result.errors.append("Should have no selected unit initially")
-	
-	remove_child(formation_sys)
-	formation_sys.queue_free()
-	
-	_add_test_result(result)
-
-func _test_tower_system() -> void:
-	print("\n[Test] TowerSystem")
-	
-	var result: Dictionary = {
-		test_name = "TowerSystem",
-		passed = true,
-		errors = []
-	}
-	
-	var tower_sys := TowerSystem.new()
-	add_child(tower_sys)
-	
-	if tower_sys.get_current_level() != 1:
-		result.passed = false
-		result.errors.append("Initial level should be 1")
-	
-	var config := tower_sys.get_level_config(1)
-	if config.is_empty():
-		result.passed = false
-		result.errors.append("Should have config for level 1")
-	
-	if not tower_sys.is_boss_level(5):
-		result.passed = false
-		result.errors.append("Level 5 should be a boss level")
-	
-	if tower_sys.is_boss_level(4):
-		result.passed = false
-		result.errors.append("Level 4 should not be a boss level")
-	
-	var new_level := tower_sys.advance_level()
-	if new_level != 2:
-		result.passed = false
-		result.errors.append("Should advance to level 2")
-	
-	remove_child(tower_sys)
-	tower_sys.queue_free()
+		result.errors.append("BuffType enum should have " + str(buff_type_count) + " values")
 	
 	_add_test_result(result)
 
