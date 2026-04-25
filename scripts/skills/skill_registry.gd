@@ -1,4 +1,3 @@
-class_name SkillRegistry
 extends Node
 
 static var _effects: Dictionary = {}
@@ -22,8 +21,8 @@ static func execute(skill_id: StringName, context: SkillContext) -> bool:
 static func has(skill_id: StringName) -> bool:
 	return _effects.has(skill_id)
 
-static func get_registered_ids() -> Array<StringName>:
-	var ids: Array<StringName> = []
+static func get_registered_ids() -> Array:
+	var ids: Array = []
 	for id in _effects:
 		ids.append(id)
 	return ids

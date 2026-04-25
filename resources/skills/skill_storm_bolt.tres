@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/skill_resource.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"skill_storm_bolt"
+name = "风暴之锤"
+skill_type = 2
+description = "攻击时投掷风暴之锤晕眩目标"
+level_effects = {"2": {"value": 30, "duration": 1500}, "3": {"value": 40, "duration": 2000}, "4": {"value": 50, "duration": 2500}}
+trigger_event = 0
+trigger_chance = 0.25

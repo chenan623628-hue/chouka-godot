@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/skill_resource.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"skill_tribute"
+name = "贡品"
+skill_type = 0
+description = "每5秒为所有友军恢复生命"
+level_effects = {"3": {"value": 10, "duration": 5000}, "4": {"value": 20, "duration": 5000}}
+trigger_event = 0
+trigger_chance = 1.0

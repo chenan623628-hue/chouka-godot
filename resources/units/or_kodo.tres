@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="UnitResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/unit_resource.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"or_kodo"
+name = "科多兽"
+race = 1
+star = 3
+job = 5
+base_hp = 700
+base_attack = 40
+base_defense = 12
+base_attack_speed = 0.7
+base_move_speed = 1.2
+attack_range = 2
+crit_chance = 0.1
+crit_damage = 1.5
+skill_ids = [&"skill_devour", &"skill_tribute"]
+skill_unlock = {"2": "skill_devour", "3": "skill_tribute"}
